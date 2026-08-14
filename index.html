@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>АвтоАдмин</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#111827;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#111827;color:#fff;padding:16px 16px calc(16px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px}.online{font-size:12px;background:#16803c;padding:7px 10px;border-radius:999px}
+main{padding:16px;max-width:720px;margin:auto}.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px #0000000b}
+h1{font-size:25px;margin:5px 0}.muted{color:#667085;font-size:14px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.tab{border:0;background:#fff;padding:12px 6px;border-radius:12px;font-weight:700}.tab.active{background:#2563eb;color:#fff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f8fafc;border-radius:13px;padding:12px}.stat b{display:block;font-size:23px;margin-top:3px}.stat span{font-size:12px;color:#667085}
+.chat{height:55vh;min-height:400px;display:flex;flex-direction:column;border:1px solid #e5e7eb;border-radius:15px;overflow:hidden}.messages{flex:1;overflow:auto;padding:12px;background:#fbfcfe}.msg{max-width:88%;padding:11px 13px;border-radius:15px;margin:7px 0;line-height:1.4;font-size:14px}.bot{background:#e7efff}.user{background:#111827;color:#fff;margin-left:auto}.input{display:flex;gap:7px;padding:9px;border-top:1px solid #e5e7eb;background:#fff}.input input{min-width:0;flex:1;border:1px solid #d0d5dd;border-radius:11px;padding:12px;font-size:16px}.input button{border:0;background:#2563eb;color:#fff;border-radius:11px;padding:0 17px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #eee}.row:last-child{border:0}.price{font-weight:800}.ok{color:#16803c;font-weight:700}
+.hidden{display:none}button{font:inherit;cursor:pointer}.bigbtn{width:100%;border:0;background:#2563eb;color:#fff;padding:14px;border-radius:12px;font-weight:800;margin-top:10px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="logo">🚗 АвтоАдмин</div><div class="online">● онлайн</div></header>
+<main>
+<div class="tabs">
+<button class="tab active" onclick="show('chat',this)">💬 Клиент</button>
+<button class="tab" onclick="show('dash',this)">📊 Сервис</button>
+<button class="tab" onclick="show('price',this)">💰 Прайс</button>
+</div>
+
+<section id="chat" class="card">
+<h1>Виртуальный администратор</h1><div class="muted">Автосервис «Мотор» · Самара</div>
+<div class="chat" style="margin-top:14px">
+<div id="messages" class="messages">
+<div class="msg bot">Здравствуйте! 👋 Я виртуальный администратор. Могу подсказать стоимость, подобрать услугу и записать вас на обслуживание.</div>
+<div class="msg bot">Например: «Сколько стоит замена масла?»</div>
+</div>
+<div class="input"><input id="input" placeholder="Напишите сообщение..." onkeydown="if(event.key==='Enter')send()"><button onclick="send()">➤</button></div>
+</div>
+</section>
+
+<section id="dash" class="card hidden">
+<h1>Панель сервиса</h1><div class="muted">Демо-данные</div>
+<div class="stats" style="margin-top:15px">
+<div class="stat"><span>Обращения</span><b>24</b></div><div class="stat"><span>Записи</span><b>11</b></div><div class="stat"><span>Новые</span><b>7</b></div><div class="stat"><span>Конверсия</span><b>46%</b></div>
+</div>
+<h3>Ближайшие записи</h3>
+<div class="row"><span>14:00 · Иван<br><small>Kia Rio · замена масла</small></span><span class="ok">✓</span></div>
+<div class="row"><span>15:30 · Алексей<br><small>BMW X5 · диагностика</small></span><span class="ok">✓</span></div>
+<div class="row"><span>17:00 · Сергей<br><small>Lada Vesta · тормоза</small></span><span class="ok">✓</span></div>
+<button class="bigbtn" onclick="alert('В полноценной версии здесь будет календарь и управление записями.')">Открыть календарь</button>
+</section>
+
+<section id="price" class="card hidden">
+<h1>Прайс автосервиса</h1><div class="muted">Демонстрационный прайс</div>
+<div class="row"><span>Замена масла</span><span class="price">от 1 500 ₽</span></div>
+<div class="row"><span>Диагностика</span><span class="price">1 000 ₽</span></div>
+<div class="row"><span>Передние колодки</span><span class="price">от 2 000 ₽</span></div>
+<button class="bigbtn" onclick="alert('В рабочей версии владелец сможет редактировать услуги и цены.')">Редактировать прайс</button>
+</section>
+</main>
+<script>
+function show(id,btn){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function add(text,cls){let d=document.createElement('div');d.className='msg '+cls;d.textContent=text;let box=document.getElementById('messages');box.appendChild(d);box.scrollTop=box.scrollHeight}
+function send(){let i=document.getElementById('input'),v=i.value.trim();if(!v)return;add(v,'user');i.value='';let l=v.toLowerCase();let r='Подскажу. Напишите марку, модель и год автомобиля — я уточню услугу и стоимость.';
+if(/масл/.test(l))r='Замена масла — от 1 500 ₽ за работу. Хотите записаться? Доступны окна: 14:00, 15:30 и 17:00.';
+else if(/тормоз|колод/.test(l))r='Замена передних колодок — от 2 000 ₽ за работу. Для точной стоимости уточню автомобиль.';
+else if(/диагност/.test(l))r='Компьютерная диагностика — 1 000 ₽, ориентировочно 60 минут. Хотите подобрать время?';
+else if(/запис|врем|завтра|сегодня/.test(l))r='Конечно. Напишите марку, модель, год автомобиля и желаемое время. Я проверю свободные окна.';
+else if(/цен|стоим|сколько/.test(l))r='Конечно. Напишите марку, модель и год автомобиля, а также какую работу хотите сделать.';
+setTimeout(()=>add(r,'bot'),350)}
+</script>
+</body>
+</html>
